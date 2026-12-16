@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "designers": {
+      "type": "designers",
+      "blocks": {
+        "katchi-blazers": { "type": "designer", "settings": { "name": "Katchi Blazers", "category": "Suits & Tailoring" } },
+        "adebayo-jones": { "type": "designer", "settings": { "name": "Adebayo Jones", "category": "Suits & Tailoring" } },
+        "john-smedley": { "type": "designer", "settings": { "name": "John Smedley", "category": "Knitwear" } },
+        "mars-knitwear": { "type": "designer", "settings": { "name": "MARS Knitwear", "category": "Knitwear" } },
+        "all-riot": { "type": "designer", "settings": { "name": "All Riot", "category": "E-Commerce" } },
+        "truth": { "type": "designer", "settings": { "name": "Truth", "category": "E-Commerce" } },
+        "travel": { "type": "designer", "settings": { "name": "Travel", "category": "E-Commerce" } },
+        "positiva-dye": { "type": "designer", "settings": { "name": "Positiva Dye", "category": "E-Commerce" } },
+        "big-wide-grin": { "type": "designer", "settings": { "name": "Big Wide Grin", "category": "E-Commerce" } }
+      },
+      "block_order": [
+        "katchi-blazers",
+        "adebayo-jones",
+        "john-smedley",
+        "mars-knitwear",
+        "all-riot",
+        "truth",
+        "travel",
+        "positiva-dye",
+        "big-wide-grin"
+      ],
+      "settings": { "heading": "Designers", "layout": "grid" }
+    }
+  },
+  "order": ["designers"]
+}

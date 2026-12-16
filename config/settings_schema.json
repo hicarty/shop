@@ -1,0 +1,57 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Haven Carty",
+    "theme_version": "1.0.0",
+    "theme_author": "Haven Carty",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#ffffff" },
+      { "type": "color", "id": "color_foreground", "label": "Text", "default": "#0a0a0a" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#737373" },
+      { "type": "color", "id": "color_border", "label": "Borders", "default": "#e5e5e5" },
+      { "type": "color", "id": "color_surface", "label": "Image background", "default": "#f4f4f2" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_body_font", "label": "Font", "default": "inter_n4" }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "contact_email", "label": "Bookings email", "default": "bookings@havencarty.com" }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "info": "e.g. https://www.instagram.com/havencarty"
+      }
+    ]
+  },
+  {
+    "name": "Footer & affiliate disclosure",
+    "settings": [
+      { "type": "text", "id": "copyright_text", "label": "Copyright name", "default": "Haven Carty" },
+      {
+        "type": "textarea",
+        "id": "affiliate_disclosure",
+        "label": "Affiliate disclosure",
+        "default": "Some shop links are affiliate links. I may earn a commission on purchases at no extra cost to you.",
+        "info": "Shown in the footer and next to affiliate buttons. Required by most affiliate programs."
+      }
+    ]
+  }
+]

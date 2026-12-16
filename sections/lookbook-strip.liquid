@@ -1,0 +1,154 @@
+{%- liquid
+  assign has_caption = false
+  if section.settings.heading != blank or section.settings.description != blank
+    assign has_caption = true
+  endif
+  assign heading_tag = 'h2'
+  if section.index == 1
+    assign heading_tag = 'h1'
+  endif
+-%}
+<section class="split" aria-label="{{ section.settings.heading | default: 'Portfolio' | escape }}">
+  {%- if has_caption -%}
+    <div class="split__aside">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }}>{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="text-xs muted">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- elsif section.index == 1 -%}
+    <h1 class="sr-only">{{ page.title | default: shop.name | escape }}</h1>
+  {%- endif -%}
+
+  {%- if section.blocks.size == 0 -%}
+    <p class="empty-state">{{ section.settings.empty_message | escape }}</p>
+  {%- else -%}
+    <ul class="strip" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign title = block.settings.designer
+          if block.settings.category != blank
+            assign title = title | append: ' — ' | append: block.settings.category
+          endif
+        -%}
+        <li class="look" {{ block.shopify_attributes }}>
+          {% render 'look-media',
+            image: block.settings.image,
+            instagram_url: block.settings.instagram_url,
+            title: title
+          %}
+          <div class="look__meta">
+            <p>
+              {%- if block.settings.designer_url != blank -%}
+                <a href="{{ block.settings.designer_url }}" target="_blank" rel="noopener">
+                  {{- block.settings.designer | escape -}}
+                  <span class="sr-only"> (designer page, opens in a new tab)</span>
+                </a>
+              {%- else -%}
+                {{ block.settings.designer | escape }}
+              {%- endif -%}
+            </p>
+            {%- if block.settings.category != blank -%}
+              <p class="muted">{{ block.settings.category | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.shop_url != blank -%}
+              <a class="shop-link" href="{{ block.settings.shop_url }}" target="_blank" rel="sponsored noopener">
+                {{- block.settings.shop_label | default: 'Shop the look' | escape }}
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">(affiliate link, opens in a new tab)</span>
+              </a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook strip",
+  "tag": "div",
+  "class": "section-lookbook",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "Empty message",
+      "default": "Work is coming soon."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Optional. When empty, the Instagram post is embedded instead."
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "Instagram post URL",
+          "info": "e.g. https://www.instagram.com/p/C1a2B3c4D5e/ — reels and /tv/ links also work."
+        },
+        {
+          "type": "text",
+          "id": "designer",
+          "label": "Designer / brand",
+          "default": "Designer"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category",
+          "default": "E-Commerce"
+        },
+        {
+          "type": "url",
+          "id": "designer_url",
+          "label": "Designer page",
+          "info": "Link to the designer's website or portfolio page."
+        },
+        {
+          "type": "header",
+          "content": "Affiliate link"
+        },
+        {
+          "type": "url",
+          "id": "shop_url",
+          "label": "Shop link",
+          "info": "Your affiliate link to the retailer selling this piece. Marked as sponsored."
+        },
+        {
+          "type": "text",
+          "id": "shop_label",
+          "label": "Shop link label",
+          "default": "Shop the look"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook strip",
+      "blocks": [{ "type": "look" }, { "type": "look" }, { "type": "look" }]
+    }
+  ]
+}
+{% endschema %}

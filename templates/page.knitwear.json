@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "lookbook": {
+      "type": "lookbook-strip",
+      "blocks": {
+        "john-smedley": { "type": "look", "settings": { "designer": "John Smedley", "category": "Knitwear" } },
+        "mars-knitwear": { "type": "look", "settings": { "designer": "MARS Knitwear", "category": "Knitwear" } }
+      },
+      "block_order": ["john-smedley", "mars-knitwear"],
+      "settings": {
+        "heading": "Knitwear",
+        "description": "Knitwear and layering pieces.",
+        "empty_message": "Work is coming soon."
+      }
+    }
+  },
+  "order": ["lookbook"]
+}

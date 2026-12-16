@@ -1,0 +1,53 @@
+{%- comment -%}
+  Products with a custom.affiliate_url metafield link straight to the retailer.
+  Accepts: product
+{%- endcomment -%}
+{%- liquid
+  assign affiliate_url = product.metafields.custom.affiliate_url.value
+  assign retailer = product.metafields.custom.retailer.value | default: product.vendor
+  assign href = product.url
+  assign external = false
+  if affiliate_url != blank
+    assign href = affiliate_url
+    assign external = true
+  endif
+-%}
+<li class="card">
+  <a
+    class="card__media"
+    href="{{ href }}"
+    {% if external %}
+      target="_blank" rel="sponsored noopener"
+    {% endif %}
+  >
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media
+        | image_url: width: 800
+        | image_tag:
+          loading: 'lazy',
+          widths: '320, 480, 640, 800',
+          sizes: '(min-width: 1024px) 12rem, (min-width: 640px) 33vw, 50vw',
+          alt: product.featured_media.alt | default: product.title
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card__placeholder-svg' }}
+    {%- endif -%}
+    <span class="sr-only">
+      {{- product.title | escape -}}
+      {%- if external %} — shop at {{ retailer | escape }}, opens in a new tab{% endif -%}
+    </span>
+  </a>
+  <div class="card__meta">
+    <p class="card__title">{{ product.title | escape }}</p>
+    <p class="muted">
+      {{- retailer | escape -}}
+      {%- if product.price > 0 %} · {{ product.price | money }}{% endif -%}
+    </p>
+    {%- if external -%}
+      <a class="card__link" href="{{ affiliate_url }}" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true">
+        Shop <span aria-hidden="true">↗</span>
+      </a>
+    {%- endif -%}
+  </div>
+</li>

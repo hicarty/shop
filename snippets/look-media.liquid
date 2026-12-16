@@ -1,0 +1,62 @@
+{%- comment -%}
+  Renders an uploaded image when present, otherwise an Instagram embed.
+  Accepts: image, instagram_url, title, link_url
+{%- endcomment -%}
+{%- liquid
+  assign instagram_type = ''
+  assign instagram_code = ''
+  if instagram_url != blank
+    assign clean_url = instagram_url | split: '?' | first
+    assign url_parts = clean_url | split: '/'
+    for part in url_parts
+      if instagram_type != ''
+        assign instagram_code = part
+        break
+      endif
+      if part == 'p' or part == 'reel' or part == 'tv'
+        assign instagram_type = part
+      endif
+    endfor
+  endif
+
+  assign href = link_url
+  if href == blank and instagram_code != ''
+    assign href = 'https://www.instagram.com/' | append: instagram_type | append: '/' | append: instagram_code | append: '/'
+  endif
+-%}
+{%- if href != blank -%}
+  <a class="look__media" href="{{ href }}" target="_blank" rel="noopener">
+{%- else -%}
+  <div class="look__media">
+{%- endif -%}
+  {%- if image != blank -%}
+    {{
+      image
+      | image_url: width: 1600
+      | image_tag:
+        loading: 'lazy',
+        widths: '480, 720, 960, 1280, 1600',
+        sizes: '(min-width: 1024px) 60vh, 100vw',
+        alt: image.alt | default: title
+    }}
+  {%- elsif instagram_code != '' -%}
+    <iframe
+      class="look__embed"
+      src="https://www.instagram.com/{{ instagram_type }}/{{ instagram_code }}/embed/"
+      title="{{ title | escape }}"
+      loading="lazy"
+      scrolling="no"
+      tabindex="-1"
+      aria-hidden="true"
+    ></iframe>
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'look__placeholder' }}
+  {%- endif -%}
+  {%- if href != blank -%}
+    <span class="sr-only">{{ title | escape }} — opens in a new tab</span>
+  {%- endif -%}
+{%- if href != blank -%}
+  </a>
+{%- else -%}
+  </div>
+{%- endif -%}

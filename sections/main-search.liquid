@@ -1,0 +1,41 @@
+<div class="page-stack">
+  <div class="prose prose--tight">
+    <h1>Search</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="form">
+      <div class="field">
+        <label for="SearchInput">Search the shop</label>
+        <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}">
+      </div>
+      <input type="hidden" name="type" value="product">
+      <div class="form-actions"><button type="submit" class="button">Search</button></div>
+    </form>
+  </div>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      {%- if search.results_count > 0 -%}
+        <ul class="card-grid" role="list">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="empty-state">No results for “{{ search.terms | escape }}”.</p>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="Pagination">
+          {%- if paginate.previous -%}<a class="text-link" href="{{ paginate.previous.url }}">← Previous</a>{%- endif -%}
+          {%- if paginate.next -%}<a class="text-link" href="{{ paginate.next.url }}">Next →</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "section"
+}
+{% endschema %}

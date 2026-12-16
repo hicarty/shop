@@ -1,0 +1,6 @@
+<div class="footer">
+  {%- if settings.affiliate_disclosure != blank -%}
+    <p>{{ settings.affiliate_disclosure | escape }}</p>
+  {%- endif -%}
+  <p>© {{ 'now' | date: '%Y' }} {{ settings.copyright_text | default: shop.name | escape }}</p>
+</div>

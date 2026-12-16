@@ -1,0 +1,21 @@
+{%- liquid
+  assign body_font = settings.type_body_font
+  assign body_font_light = body_font | font_modify: 'weight', '300'
+  assign body_font_bold = body_font | font_modify: 'weight', '600'
+-%}
+<style>
+  {{ body_font | font_face: font_display: 'swap' }}
+  {%- if body_font_light -%}{{ body_font_light | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if body_font_bold -%}{{ body_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
+
+  :root {
+    --color-bg: {{ settings.color_background }};
+    --color-fg: {{ settings.color_foreground }};
+    --color-muted: {{ settings.color_muted }};
+    --color-border: {{ settings.color_border }};
+    --color-surface: {{ settings.color_surface }};
+    --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body-style: {{ body_font.style }};
+    --font-body-weight: {{ body_font.weight }};
+  }
+</style>

@@ -1,0 +1,13 @@
+<article class="prose prose-wrap">
+  <h1>{{ page.title | escape }}</h1>
+  {%- if page.content != blank -%}
+    <div class="rte">{{ page.content }}</div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section"
+}
+{% endschema %}

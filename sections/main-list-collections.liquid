@@ -1,0 +1,29 @@
+<div class="page-stack">
+  <h1 class="group__title">Collections</h1>
+  <ul class="card-grid" role="list">
+    {%- for collection in collections -%}
+      <li class="card">
+        <a class="card__media" href="{{ collection.url }}">
+          {%- if collection.featured_image -%}
+            {{
+              collection.featured_image
+              | image_url: width: 800
+              | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', sizes: '(min-width: 1024px) 12rem, 50vw'
+            }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'card__placeholder-svg' }}
+          {%- endif -%}
+          <span class="sr-only">{{ collection.title | escape }}</span>
+        </a>
+        <p class="card__title">{{ collection.title | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "tag": "section"
+}
+{% endschema %}

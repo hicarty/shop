@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "lookbook": {
+      "type": "lookbook-strip",
+      "blocks": {
+        "katchi-blazers": { "type": "look", "settings": { "designer": "Katchi Blazers", "category": "Suits & Tailoring" } },
+        "adebayo-jones": { "type": "look", "settings": { "designer": "Adebayo Jones", "category": "Suits & Tailoring" } }
+      },
+      "block_order": ["katchi-blazers", "adebayo-jones"],
+      "settings": {
+        "heading": "Suits & Tailoring",
+        "description": "Tailoring, blazers and formalwear.",
+        "empty_message": "Work is coming soon."
+      }
+    }
+  },
+  "order": ["lookbook"]
+}

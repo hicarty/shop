@@ -1,0 +1,86 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign brand_name = section.settings.name | default: shop.name
+-%}
+<header class="mobile-header">
+  <div class="mobile-header__bar">
+    <a href="{{ routes.root_url }}" class="brand brand--mobile">
+      <span class="brand__name">{{ brand_name | escape }}</span>
+      {%- if section.settings.role != blank -%}
+        <span class="brand__role">{{ section.settings.role | escape }}</span>
+      {%- endif -%}
+    </a>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="MobileMenu"
+      data-menu-toggle
+      data-label-open="Close"
+      data-label-closed="Menu"
+    >
+      Menu
+    </button>
+  </div>
+  <nav id="MobileMenu" class="mobile-menu" aria-label="Main" hidden>
+    {% render 'nav-links', menu: menu, modifier: 'mobile' %}
+  </nav>
+</header>
+
+<aside class="sidebar">
+  <div class="sidebar__top">
+    <a href="{{ routes.root_url }}" class="brand">
+      <span class="brand__name">{{ brand_name | escape | split: ' ' | join: '<br>' }}</span>
+      {%- if section.settings.role != blank -%}
+        <span class="brand__role">{{ section.settings.role | escape }}</span>
+      {%- endif -%}
+    </a>
+    <nav aria-label="Main">
+      {% render 'nav-links', menu: menu %}
+    </nav>
+    {%- if settings.social_instagram_link != blank or settings.contact_email != blank -%}
+      <ul class="social-list" role="list">
+        {%- if settings.social_instagram_link != blank -%}
+          <li>
+            <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">
+              Instagram <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if settings.contact_email != blank -%}
+          <li><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email | escape }}</a></li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+  </div>
+  {% render 'site-footer' %}
+</aside>
+
+{% schema %}
+{
+  "name": "Sidebar",
+  "class": "sidebar-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Name",
+      "default": "Haven Carty",
+      "info": "Each word is placed on its own line on desktop."
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "Role",
+      "default": "Model"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Leave the menu empty to use the default portfolio pages."
+    }
+  ]
+}
+{% endschema %}

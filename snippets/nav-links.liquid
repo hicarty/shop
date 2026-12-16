@@ -1,0 +1,31 @@
+{%- comment -%}
+  Falls back to the portfolio's default pages until a menu is assigned in the theme editor.
+{%- endcomment -%}
+{%- liquid
+  assign class_name = 'nav-list'
+  if modifier != blank
+    assign class_name = class_name | append: ' nav-list--' | append: modifier
+  endif
+-%}
+<ul class="{{ class_name }}" role="list">
+  {%- if menu != blank and menu.links.size > 0 -%}
+    {%- for link in menu.links -%}
+      <li>
+        <a href="{{ link.url }}"{% if link.current or link.child_active %} aria-current="page"{% endif %}>
+          {{- link.title | escape -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- capture fallback_links -%}
+      Home|{{ routes.root_url }}^Suits|/pages/suits^Knitwear|/pages/knitwear^E-Commerce|/pages/e-commerce^Designers|/pages/designers^Shop|{{ routes.all_products_collection_url }}^About|/pages/about^Contact|/pages/contact
+    {%- endcapture -%}
+    {%- assign fallback_items = fallback_links | strip | split: '^' -%}
+    {%- for item in fallback_items -%}
+      {%- assign parts = item | split: '|' -%}
+      <li>
+        <a href="{{ parts[1] }}"{% if request.path == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+</ul>

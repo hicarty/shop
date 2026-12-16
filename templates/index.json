@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "products": {
+      "type": "store-products",
+      "settings": { "heading": "Shop" }
+    },
+    "lookbook": {
+      "type": "lookbook-strip",
+      "blocks": {
+        "katchi-blazers": { "type": "look", "settings": { "designer": "Katchi Blazers", "category": "Suits & Tailoring" } },
+        "john-smedley": { "type": "look", "settings": { "designer": "John Smedley", "category": "Knitwear" } },
+        "all-riot": { "type": "look", "settings": { "designer": "All Riot", "category": "E-Commerce" } },
+        "adebayo-jones": { "type": "look", "settings": { "designer": "Adebayo Jones", "category": "Suits & Tailoring" } },
+        "mars-knitwear": { "type": "look", "settings": { "designer": "MARS Knitwear", "category": "Knitwear" } },
+        "truth": { "type": "look", "settings": { "designer": "Truth", "category": "E-Commerce" } }
+      },
+      "block_order": ["katchi-blazers", "john-smedley", "all-riot", "adebayo-jones", "mars-knitwear", "truth"],
+      "settings": {
+        "heading": "",
+        "description": "",
+        "empty_message": "Work is coming soon."
+      }
+    }
+  },
+  "order": ["products", "lookbook"]
+}

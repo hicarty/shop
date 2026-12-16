@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "settings": { "affiliate_label": "Shop at" } }
+  },
+  "order": ["main"]
+}

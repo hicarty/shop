@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "lookbook": {
+      "type": "lookbook-strip",
+      "blocks": {
+        "all-riot": { "type": "look", "settings": { "designer": "All Riot", "category": "E-Commerce" } },
+        "truth": { "type": "look", "settings": { "designer": "Truth", "category": "E-Commerce" } },
+        "travel": { "type": "look", "settings": { "designer": "Travel", "category": "E-Commerce" } },
+        "positiva-dye": { "type": "look", "settings": { "designer": "Positiva Dye", "category": "E-Commerce" } },
+        "big-wide-grin": { "type": "look", "settings": { "designer": "Big Wide Grin", "category": "E-Commerce" } }
+      },
+      "block_order": ["all-riot", "truth", "travel", "positiva-dye", "big-wide-grin"],
+      "settings": {
+        "heading": "E-Commerce",
+        "description": "Product and on-model imagery for online retail.",
+        "empty_message": "Work is coming soon."
+      }
+    }
+  },
+  "order": ["lookbook"]
+}

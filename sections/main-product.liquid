@@ -1,0 +1,95 @@
+{%- liquid
+  assign affiliate_url = product.metafields.custom.affiliate_url.value
+  assign retailer = product.metafields.custom.retailer.value | default: product.vendor
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+<div class="split">
+  <div class="split__aside split__aside--wide">
+    <h1>{{ product.title | escape }}</h1>
+    {%- if retailer != blank -%}
+      <p class="text-xs muted">{{ retailer | escape }}</p>
+    {%- endif -%}
+    {%- if current_variant.price > 0 -%}
+      <p class="text-xs">{{ current_variant.price | money }}</p>
+    {%- endif -%}
+
+    {%- if affiliate_url != blank -%}
+      <a class="button" href="{{ affiliate_url }}" target="_blank" rel="sponsored noopener">
+        {{- section.settings.affiliate_label | escape }} {{ retailer | escape }}
+        <span aria-hidden="true">↗</span>
+        <span class="sr-only">(affiliate link, opens in a new tab)</span>
+      </a>
+      {%- if settings.affiliate_disclosure != blank -%}
+        <p class="text-xs muted">{{ settings.affiliate_disclosure | escape }}</p>
+      {%- endif -%}
+    {%- else -%}
+      {%- form 'product', product, class: 'form' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- else -%}
+          <div class="field">
+            <label for="ProductVariant-{{ section.id }}">Option</label>
+            <select id="ProductVariant-{{ section.id }}" name="id">
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == current_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title | escape }}{% unless variant.available %} — sold out{% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+        <button type="submit" name="add" class="button"{% unless current_variant.available %} disabled{% endunless %}>
+          {%- if current_variant.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+        </button>
+      {%- endform -%}
+    {%- endif -%}
+
+    {%- if product.description != blank -%}
+      <div class="rte text-xs">{{ product.description }}</div>
+    {%- endif -%}
+  </div>
+
+  <ul class="strip" role="list">
+    {%- for media in product.media -%}
+      {%- if media.media_type == 'image' -%}
+        <li class="look">
+          <div class="look__media">
+            {{
+              media
+              | image_url: width: 1600
+              | image_tag:
+                loading: 'lazy',
+                widths: '480, 720, 960, 1280, 1600',
+                sizes: '(min-width: 1024px) 60vh, 100vw',
+                alt: media.alt | default: product.title
+            }}
+          </div>
+        </li>
+      {%- endif -%}
+    {%- else -%}
+      <li class="look">
+        <div class="look__media">{{ 'product-1' | placeholder_svg_tag: 'look__placeholder' }}</div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "affiliate_label",
+      "label": "Affiliate button label",
+      "default": "Shop at",
+      "info": "Followed by the retailer name from the custom.retailer metafield (or the vendor)."
+    }
+  ]
+}
+{% endschema %}

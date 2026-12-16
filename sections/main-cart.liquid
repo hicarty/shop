@@ -1,0 +1,45 @@
+<div class="prose prose--tight prose-wrap">
+  <h1>Cart</h1>
+  {%- if cart.item_count == 0 -%}
+    <p>Your cart is empty.</p>
+    <p><a class="text-link" href="{{ routes.all_products_collection_url }}">Continue shopping →</a></p>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="form">
+      <ul class="cart-list" role="list">
+        {%- for item in cart.items -%}
+          <li class="cart-item">
+            <a class="cart-item__media" href="{{ item.url }}">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}
+              {%- endif -%}
+            </a>
+            <div class="cart-item__body">
+              <a class="text-sm" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="muted">{{ item.variant.title | escape }}</p>
+              {%- endunless -%}
+              <p>{{ item.final_line_price | money }}</p>
+              <div class="field cart-item__qty">
+                <label for="Quantity-{{ forloop.index }}">Quantity</label>
+                <input id="Quantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+              </div>
+              <a class="text-link muted" href="{{ item.url_to_remove }}">Remove<span class="sr-only"> {{ item.product.title | escape }}</span></a>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p>Subtotal {{ cart.total_price | money_with_currency }}</p>
+      <div class="form-actions">
+        <button type="submit" name="update" class="button button--outline">Update</button>
+        <button type="submit" name="checkout" class="button">Checkout</button>
+      </div>
+    </form>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section"
+}
+{% endschema %}
