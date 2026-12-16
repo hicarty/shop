@@ -1,6 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "current": "Default",
+  "current": {
+    "sections": {
+      "sidebar": {
+        "type": "sidebar",
+        "settings": {
+          "name": "Haven Carty",
+          "role": "Model",
+          "menu": "main-menu"
+        }
+      }
+    },
+    "content_for_index": []
+  },
   "presets": {
     "Default": {}
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ":root{--color-bg:#faf8f4;--color-surface:#f5f0e8;--color-border:#e4e0d8;--color-fg:#1a1a1e;--color-muted:#6b6b73}",
+      "body{background:var(--color-bg);color:var(--color-fg);font-family:Inter,Arial,sans-serif;line-height:1.5}",
+      "a{color:inherit;text-decoration:none}",
+      "button,.button{background:#9a5b12;color:#fff;border:1px solid #9a5b12;padding:12px 20px;cursor:pointer}",
+      "button:hover,.button:hover{background:#75430c}",
+      ".card,.look__media{background:#fff}",
+      "h1,h2,h3{line-height:1.2}",
+      "::selection{background:#efe2ce;color:#1a1a1e}"
+    ]
   }
 }
